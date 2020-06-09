@@ -27,7 +27,8 @@ python manage.py runserver
   heroku config:set SECRET_KEY='secret key'
   heroku config:set ADMIN_PWD='password'
   heroku config:set DATABASE_URL=" "
-  heroku run -a app-name python populatePSQL.py
+  heroku run -a app-name python populatedb.py
+  heroku run -a app-name python populatearchvie.py
   heroku run -a app-name python manage.py db upgrade
 
   ```
@@ -43,7 +44,7 @@ python manage.py runserver
   git add -A
   git commit -a -m 'commit messgae'
   git push staging develop:master
-  heroku run  -a swift-pm python manage.py db upgrade
+  heroku run  -a app-name python manage.py db upgrade
   ```
 Adding collaborators on Heroku follow [**these instructions**](https://devcenter.heroku.com/articles/collaborating#add-collaborators)*
 
