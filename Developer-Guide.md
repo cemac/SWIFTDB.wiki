@@ -15,7 +15,7 @@ python manage.py runserver
 ```
 
 ## Running on Heroku
-
+ test in staging area
  ```bash
   cd SWIFTDB2/
   heroku login
@@ -24,11 +24,11 @@ python manage.py runserver
   git push staging master
   git config heroku.remote staging
   heroku -a constraint-test config:set APP_SETTINGS='config.DevelopmentConfig'
-  heroku config:set SECRET_KEY='key'
-  heroku config:set ADMIN_PWD='psswd'
+  heroku config:set SECRET_KEY='secret key'
+  heroku config:set ADMIN_PWD='password'
   heroku config:set DATABASE_URL=" "
-  heroku run -a swift-pm python populatePSQL.py
-  heroku run -a swift-pm python manage.py db upgrade
+  heroku run -a app-name python populatePSQL.py
+  heroku run -a app-name python manage.py db upgrade
 
   ```
  Refer to [**this**](https://devcenter.heroku.com/articles/multiple-environments) for more information
@@ -36,11 +36,12 @@ python manage.py runserver
 
   ** NB ** when updating via populatePSQL.py users are not deleted 
   Subsequent:
+
   ```bash
   heroku login
   git config heroku.remote staging
   git add -A
-  git commit -a -m'commit messgae'
+  git commit -a -m 'commit messgae'
   git push staging develop:master
   heroku run  -a swift-pm python manage.py db upgrade
   ```
