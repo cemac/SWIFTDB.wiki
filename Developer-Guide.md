@@ -8,7 +8,7 @@ source .env
 ```
 ## Running Locally
 
-1. comment out 
+1. in templates/layout.html.j2 comment out 
 ```html
 <!-- Force HTTPS -->
 <script language="JavaScript">
