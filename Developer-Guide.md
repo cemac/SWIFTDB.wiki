@@ -7,12 +7,35 @@ source BACKUP/.env
 source .env
 ```
 ## Running Locally
+
+1. comment out 
+```html
+<!-- Force HTTPS -->
+<script language="JavaScript">
+  var loc = window.location.href+'';
+  if (loc.indexOf('http://')==0){
+    window.location.href = loc.replace('http://','https://');
+  }
+</script>
+```
+```html
+<!-- Force HTTPS 
+<script language="JavaScript">
+  var loc = window.location.href+'';
+  if (loc.indexOf('http://')==0){
+    window.location.href = loc.replace('http://','https://');
+  }
+</script> -->
+```
+
 ```
 python populatedb.py
 python populatearchive.py
 python manage.py db upgrade
 python manage.py runserver
 ```
+
+
 
 ## Running on Heroku
  test in staging area
@@ -35,7 +58,7 @@ python manage.py runserver
  Refer to [**this**](https://devcenter.heroku.com/articles/multiple-environments) for more information
 
 
-  ** NB ** when updating via populatePSQL.py users are not deleted 
+  **NB** when updating via populatePSQL.py users are not deleted 
   Subsequent:
 
   ```bash
@@ -46,7 +69,7 @@ python manage.py runserver
   git push staging develop:master
   heroku run  -a app-name python manage.py db upgrade
   ```
-Adding collaborators on Heroku follow [**these instructions**](https://devcenter.heroku.com/articles/collaborating#add-collaborators)*
+*Adding collaborators on Heroku follow [**these instructions**](https://devcenter.heroku.com/articles/collaborating#add-collaborators)*
 
 ## Database updates
 
@@ -57,6 +80,6 @@ heroku pg:psql
 # SQL code
 ```
 
-## Backups
+## Other
 
-*currently in BACKUP readme
+
